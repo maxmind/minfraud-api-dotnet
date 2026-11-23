@@ -168,23 +168,37 @@ namespace MaxMind.MinFraud.Request
         public string? PhoneCountryCode { get; init; }
 
         /// <summary>
-        /// The most recent method used to verify the phone number.
+        /// The method used for the most recent completed verification of
+        /// the phone number. If the phone number is not verified, you can
+        /// set the method of the most recent attempt if your system records
+        /// it. Do not set this if you did not try to verify the phone
+        /// number.
         /// </summary>
         [JsonConverter(typeof(EnumMemberValueConverter<LocationPhoneVerificationMethod>))]
         [JsonPropertyName("phone_verification_method")]
         public LocationPhoneVerificationMethod? PhoneVerificationMethod { get; init; }
 
         /// <summary>
-        /// Whether the most recent verification of the phone number
-        /// succeeded. Do not set this if no verification was attempted.
+        /// Whether the end user has verified that they control the phone
+        /// number, as of the time of the event. Set this to <c>true</c> if
+        /// your system considers the phone number verified as of the time
+        /// of the event. An earlier completed verification still counts,
+        /// even if a newer attempt is pending or failed. Set it to
+        /// <c>false</c> if the phone number is not verified. This includes
+        /// one whose only verification is pending or failed, and one that
+        /// you did not try to verify. Leaving this unset is not equivalent
+        /// to <c>false</c>. If your system does not track phone
+        /// verification, leave this unset.
         /// </summary>
         [JsonPropertyName("phone_was_verification_successful")]
         public bool? PhoneWasVerificationSuccessful { get; init; }
 
         /// <summary>
-        /// The date and time of the most recent verification of the
-        /// phone number. The time must not be before 1970-01-01T00:00:00Z
-        /// or more than two days in the future.
+        /// The date and time that the end user completed the most recent
+        /// verification of the phone number, if known. Set this only if
+        /// <c>PhoneWasVerificationSuccessful</c> is <c>true</c>. The time
+        /// must not be before 1970-01-01T00:00:00Z or more than two days in
+        /// the future.
         /// A <c>DateTime</c> with Kind <c>Unspecified</c> is treated as local
         /// time. For a UTC value, use
         /// <c>DateTime.SpecifyKind(value, DateTimeKind.Utc)</c> or

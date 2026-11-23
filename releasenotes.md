@@ -3,6 +3,13 @@
 ## 6.3.0 (TBD)
 
 - Added .NET 11 as a target framework.
+- Updated the documentation for the email and phone verification inputs. Set
+  `WasVerificationSuccessful` and `PhoneWasVerificationSuccessful` to `true` if
+  your system considers the email address or phone number verified as of the
+  time of the event. Set them to `false` if it is not verified, for example if
+  its only verification is pending or failed. If your system does not track
+  verification, leave them unset. Set a verification time only when the value is
+  `true`. There are no code changes.
 
 ## 6.2.0 (2026-11-18)
 
