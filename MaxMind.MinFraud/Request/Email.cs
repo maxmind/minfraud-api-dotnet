@@ -389,9 +389,11 @@ namespace MaxMind.MinFraud.Request
         public bool HashAddress { get; init; } = false;
 
         /// <summary>
-        /// The date and time of the most recent attempt to verify the
-        /// email address, if known. The time must not be before 1970-01-01T00:00:00Z
-        /// or more than two days in the future.
+        /// The date and time that the end user completed the most recent
+        /// verification of the email address, if known. Set this only if
+        /// <c>WasVerificationSuccessful</c> is <c>true</c>. The time must
+        /// not be before 1970-01-01T00:00:00Z or more than two days in the
+        /// future.
         /// A <c>DateTime</c> with Kind <c>Unspecified</c> is treated as local
         /// time. For a UTC value, use
         /// <c>DateTime.SpecifyKind(value, DateTimeKind.Utc)</c> or
@@ -401,10 +403,17 @@ namespace MaxMind.MinFraud.Request
         public DateTimeOffset? VerificationTime { get; init; }
 
         /// <summary>
-        /// Whether the most recent verification that the end user controls
-        /// the email address succeeded, for example by confirming a link
-        /// sent to the address. Do not set this if no verification was
-        /// attempted.
+        /// Whether the end user has verified that they control the email
+        /// address, as of the time of the event, for example by confirming
+        /// a link sent to the address. Set this to <c>true</c> if your
+        /// system considers the email address verified as of the time of
+        /// the event. An earlier completed verification still counts, even
+        /// if a newer attempt is pending or failed. Set it to <c>false</c>
+        /// if the email address is not verified. This includes one whose
+        /// only verification is pending or failed, and one that you did not
+        /// try to verify. Leaving this unset is not equivalent to
+        /// <c>false</c>. If your system does not track email verification,
+        /// leave this unset.
         /// </summary>
         [JsonPropertyName("was_verification_successful")]
         public bool? WasVerificationSuccessful { get; init; }
