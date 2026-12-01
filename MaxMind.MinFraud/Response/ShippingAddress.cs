@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 
 namespace MaxMind.MinFraud.Response
 {
@@ -8,12 +9,12 @@ namespace MaxMind.MinFraud.Response
     public sealed record ShippingAddress : Address
     {
         /// <summary>
-        /// This property is <c>true</c> if the shipping address is in
-        /// the IP country. The property is <c>false</c> when the address
-        /// is not in the IP country. If the shipping address could not be
-        /// parsed or was not provided or the IP address could not be
-        /// geolocated, then the property is <c>null</c>.
+        /// Deprecated. This is <c>true</c> if the shipping address is
+        /// associated with fraudulent transactions. The minFraud web service
+        /// deprecated this field. This is <c>null</c> when the web service
+        /// does not return it. It will be removed in 7.0.0.
         /// </summary>
+        [Obsolete("The minFraud web service deprecated this field. It is null when the web service does not return it. It will be removed in 7.0.0.")]
         [JsonPropertyName("is_high_risk")]
         public bool? IsHighRisk { get; init; }
 
