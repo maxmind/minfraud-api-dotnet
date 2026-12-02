@@ -2,6 +2,10 @@
 
 ## 6.3.0 (TBD)
 
+- Deprecated the `IsHighRisk` property of
+  `MaxMind.MinFraud.Response.ShippingAddress`. The minFraud web service is
+  removing the `shipping_address.is_high_risk` field from its responses. The
+  property will be removed in 7.0.0.
 - Added .NET 11 as a target framework.
 - Updated the documentation for the email and phone verification inputs. Set
   `WasVerificationSuccessful` and `PhoneWasVerificationSuccessful` to `true` if
@@ -9,7 +13,7 @@
   time of the event. Set them to `false` if it is not verified, for example if
   its only verification is pending or failed. If your system does not track
   verification, leave them unset. Set a verification time only when the value is
-  `true`. There are no code changes.
+  `true`. This is a documentation change.
 
 ## 6.2.0 (2026-11-18)
 

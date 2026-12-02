@@ -25,7 +25,9 @@ namespace MaxMind.MinFraud.UnitTest.Response
 
             TestAddress(address);
 
+#pragma warning disable CS0618 // IsHighRisk is obsolete.
             Assert.False(address.IsHighRisk);
+#pragma warning restore CS0618
             Assert.Equal(200, address.DistanceToBillingAddress);
         }
     }
