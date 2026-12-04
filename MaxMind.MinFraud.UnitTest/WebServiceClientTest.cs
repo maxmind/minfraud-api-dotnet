@@ -151,6 +151,20 @@ namespace MaxMind.MinFraud.UnitTest
         }
 
         [Fact]
+        public async Task TestReportRequiresReport()
+        {
+            var client = CreateClient(
+                "transactions/report",
+                HttpStatusCode.NoContent,
+                "application/json",
+                ""
+            );
+            var exception = await Assert.ThrowsAsync<ArgumentNullException>(
+                () => client.ReportAsync(null!));
+            Assert.Equal("report", exception.ParamName);
+        }
+
+        [Fact]
         public async Task TestReportWithOnlyIPAddress()
         {
             string? body = null;

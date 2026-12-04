@@ -180,6 +180,11 @@ namespace MaxMind.MinFraud
         /// this API will throw an exception if there is an error.</returns>
         public async Task ReportAsync(TransactionReport report)
         {
+            if (report == null)
+            {
+                throw new ArgumentNullException(nameof(report));
+            }
+
 #pragma warning disable CS0618 // IPAddress is obsolete.
             if (report.IPAddress == null
 #pragma warning restore CS0618

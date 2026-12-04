@@ -19,6 +19,8 @@
   its only verification is pending or failed. If your system does not track
   verification, leave them unset. Set a verification time only when the value is
   `true`. This is a documentation change.
+- `WebServiceClient.ReportAsync` now throws an `ArgumentNullException` if the
+  report is `null`. Previously, it threw a `NullReferenceException`.
 
 ## 6.2.0 (2026-11-18)
 
