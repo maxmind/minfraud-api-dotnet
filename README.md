@@ -176,7 +176,6 @@ var report = new TransactionReport
 {
     Tag = TransactionReportTag.Chargeback,
     ChargebackCode = "BL",
-    IPAddress = IPAddress.Parse("104.16.148.244"),
     MaxMindId = "abcd1234",
     MinFraudId = new Guid("01c25cb0-f067-4e02-8ed0-a094c580f5e4"),
     Notes = "Suspicious account behavior",
@@ -184,8 +183,8 @@ var report = new TransactionReport
 };
 ```
 
-A valid `tag` and at least one of the following are required parameters:
-`ipAddress`, `maxmindId`, `minfraudId`, `transactionId`.
+A valid `Tag` and at least one of the following properties are required:
+`MaxMindId`, `MinFraudId`, `TransactionId`.
 
 Send the report by calling the `ReportAsync` method using the `await` keyword:
 

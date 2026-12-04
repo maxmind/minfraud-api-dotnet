@@ -2,6 +2,11 @@
 
 ## 6.3.0 (TBD)
 
+- Deprecated the `IPAddress` property of
+  `MaxMind.MinFraud.Request.TransactionReport`. IP addresses are shared and
+  change, so they do not identify a transaction reliably. Use `TransactionId`,
+  `MinFraudId`, or `MaxMindId` instead. The web service still accepts the IP
+  address. The property will be removed in 7.0.0.
 - Deprecated the `IsHighRisk` property of
   `MaxMind.MinFraud.Response.ShippingAddress`. The minFraud web service is
   removing the `shipping_address.is_high_risk` field from its responses. The

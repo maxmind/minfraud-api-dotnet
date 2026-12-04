@@ -1,14 +1,11 @@
 using MaxMind.MinFraud.Request;
 using System;
-using System.Net;
 using Xunit;
 
 namespace MaxMind.MinFraud.UnitTest.Request
 {
     public class TransactionReportTest
     {
-        private IPAddress IP { get; } = IPAddress.Parse("1.1.1.1");
-
         [Fact]
         public void TestAll()
         {
@@ -20,7 +17,6 @@ namespace MaxMind.MinFraud.UnitTest.Request
 
             var report = new TransactionReport
             {
-                IPAddress = IP,
                 Tag = TransactionReportTag.Chargeback,
                 ChargebackCode = chargebackCode,
                 MaxMindId = maxmindId,
@@ -29,7 +25,6 @@ namespace MaxMind.MinFraud.UnitTest.Request
                 TransactionId = transactionId
             };
 
-            Assert.Equal(IP, report.IPAddress);
             Assert.Equal(TransactionReportTag.Chargeback, report.Tag);
             Assert.Equal(maxmindId, report.MaxMindId);
             Assert.Equal(minfraudId, report.MinFraudId);
@@ -59,15 +54,15 @@ namespace MaxMind.MinFraud.UnitTest.Request
             // Constructor with valid identifier succeeds
             var report = new TransactionReport(
                 tag: TransactionReportTag.Chargeback,
-                ipAddress: IPAddress.Parse("1.1.1.1"));
+                transactionId: "txn123");
             Assert.Equal(TransactionReportTag.Chargeback, report.Tag);
-            Assert.Equal(IPAddress.Parse("1.1.1.1"), report.IPAddress);
+            Assert.Equal("txn123", report.TransactionId);
 
             // Constructor normalizes Guid.Empty to null
             report = new TransactionReport(
                 tag: TransactionReportTag.NotFraud,
-                ipAddress: IPAddress.Parse("1.1.1.1"),
-                minfraudId: Guid.Empty);
+                minfraudId: Guid.Empty,
+                transactionId: "txn123");
             Assert.Null(report.MinFraudId);
 #pragma warning restore CS0618
         }
@@ -90,8 +85,8 @@ namespace MaxMind.MinFraud.UnitTest.Request
         {
             var report = new TransactionReport
             {
-                IPAddress = IP,
-                Tag = TransactionReportTag.Clear
+                Tag = TransactionReportTag.Clear,
+                TransactionId = "txn123"
             };
             Assert.Equal(TransactionReportTag.Clear, report.Tag);
         }

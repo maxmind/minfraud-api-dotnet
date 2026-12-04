@@ -65,33 +65,29 @@ namespace MaxMind.MinFraud.Request
         /// <param name="chargebackCode">A string which is provided by your
         ///     payment processor indicating <a href="https://en.wikipedia.org/wiki/Chargeback#Reason_codes">
         ///     the reason for the chargeback</a>.</param>
-        /// <param name="ipAddress">The IP address reported to MaxMind for the
-        ///     transaction. This field is not required if you provide at least
-        ///     one of the transaction's <c>minfraudId</c>, <c>maxmindId</c>,
-        ///     or <c>transactionId></c>. You are encouraged to provide it,
-        ///     if possible.</param>
+        /// <param name="ipAddress">Deprecated. The IP address reported to
+        ///     MaxMind for the transaction. Use <c>transactionId</c>,
+        ///     <c>minfraudId</c>, or <c>maxmindId</c> instead.</param>
         /// <param name="maxmindId">A unique eight character string identifying
         ///     a minFraud Standard or Premium request. These IDs are returned
         ///     in the <c>maxmindID</c> field of a response for a successful
-        ///     minFraud request. This field is not required if you provide at
-        ///     least one of the transaction's <c>ipAddress</c>,
-        ///     <c>minfraudId</c>, or <c>transactionId></c>. You are encouraged
-        ///     to provide it, if possible.</param>
+        ///     minFraud request. This field is not required if you provide
+        ///     the transaction's <c>minfraudId</c> or <c>transactionId</c>.
+        ///     You are encouraged to provide it, if possible.</param>
         /// <param name="minfraudId">A UUID that identifies a minFraud Score,
         ///     minFraud Insights, or minFraud Factors request. This ID is
         ///     returned at <c>/id</c> in the response. This field is not
-        ///     required if you provide at least one of the transaction's
-        ///     <c>ipAddress</c>, <c>maxmindId</c>, or <c>transactionId></c>.
-        ///     You are encouraged to provide it, if possible.</param>
+        ///     required if you provide the transaction's <c>maxmindId</c> or
+        ///     <c>transactionId</c>. You are encouraged to provide it, if
+        ///     possible.</param>
         /// <param name="notes">Your notes on the fraud tag associated with the
         ///     transaction. We manually review many reported transactions to
         ///     improve our scoring for you so any additional details to help
         ///     us understand context are helpful.</param>
         /// <param name="transactionId">The transaction ID you originally passed
-        ///     to minFraud. This field is not required if you provide at least
-        ///     one of the transaction's <c>ipAddress</c>, <c>maxmindId</c>,
-        ///     or <c>minfraudId></c>. You are encouraged to provide it, if
-        ///     possible.</param>
+        ///     to minFraud. This field is not required if you provide the
+        ///     transaction's <c>maxmindId</c> or <c>minfraudId</c>. You are
+        ///     encouraged to provide it, if possible.</param>
         [Obsolete("Use object initializer syntax.")]
         [SetsRequiredMembers]
         public TransactionReport(
@@ -109,7 +105,7 @@ namespace MaxMind.MinFraud.Request
             {
                 throw new ArgumentException(
                     "The user must pass at least one of the following: " +
-                    "ipAddress, minfraudId, maxmindId, transactionId."
+                    "minfraudId, maxmindId, transactionId."
                 );
             }
 
@@ -144,8 +140,12 @@ namespace MaxMind.MinFraud.Request
         }
 
         /// <summary>
-        /// The IP address reported to MaxMind for the transaction.
+        /// Deprecated. The IP address reported to MaxMind for the transaction.
+        /// IP addresses are shared and change, so they do not identify a
+        /// transaction reliably. Use <c>TransactionId</c>, <c>MinFraudId</c>,
+        /// or <c>MaxMindId</c> instead. This property will be removed in 7.0.0.
         /// </summary>
+        [Obsolete("Use TransactionId, MinFraudId, or MaxMindId to identify the transaction. This property will be removed in 7.0.0.")]
         [JsonPropertyName("ip_address")]
         [JsonConverter(typeof(IPAddressConverter))]
         public IPAddress? IPAddress { get; init; }

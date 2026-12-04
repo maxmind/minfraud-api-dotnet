@@ -119,6 +119,8 @@ namespace MaxMind.MinFraud.UnitTest
                 "application/json",
                 ""
             );
+            // IPAddress is obsolete, but the web service still accepts it.
+#pragma warning disable CS0618
             var request = new TransactionReport
             {
                 IPAddress = IPAddress.Parse("1.1.1.1"),
@@ -129,6 +131,7 @@ namespace MaxMind.MinFraud.UnitTest
                 Notes = "note",
                 TransactionId = "txn1"
             };
+#pragma warning restore CS0618
             var exception = await Record.ExceptionAsync(() => client.ReportAsync(request));
 
             Assert.Null(exception);
@@ -145,6 +148,36 @@ namespace MaxMind.MinFraud.UnitTest
             );
             var report = new TransactionReport { Tag = TransactionReportTag.NotFraud };
             await Assert.ThrowsAsync<ArgumentException>(() => client.ReportAsync(report));
+        }
+
+        [Fact]
+        public async Task TestReportWithOnlyIPAddress()
+        {
+            string? body = null;
+            var mockHttp = new MockHttpMessageHandler();
+            mockHttp.When(HttpMethod.Post, "https://minfraud.maxmind.com/minfraud/v2.0/transactions/report")
+                .With(request =>
+                {
+                    body = request.Content!.ReadAsStringAsync().Result;
+                    return true;
+                })
+                .Respond(HttpStatusCode.NoContent);
+
+            var client = new WebServiceClient(6, "0123456789", httpMessageHandler: mockHttp);
+            // IPAddress is obsolete, but ReportAsync accepts it as the only
+            // identifier until 7.0.0.
+#pragma warning disable CS0618
+            var report = new TransactionReport
+            {
+                Tag = TransactionReportTag.NotFraud,
+                IPAddress = IPAddress.Parse("1.1.1.1")
+            };
+#pragma warning restore CS0618
+            await client.ReportAsync(report);
+
+            Assert.NotNull(body);
+            Assert.Contains("\"tag\":\"not_fraud\"", body);
+            Assert.Contains("\"ip_address\":\"1.1.1.1\"", body);
         }
 
         [Fact]
