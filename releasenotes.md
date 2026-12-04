@@ -2,6 +2,11 @@
 
 ## 6.3.0 (TBD)
 
+- Deprecated the `IPAddress` property of
+  `MaxMind.MinFraud.Request.TransactionReport`. IP addresses are shared and
+  change, so they do not identify a transaction reliably. Use `TransactionId`,
+  `MinFraudId`, or `MaxMindId` instead. The web service still accepts the IP
+  address. The property will be removed in 7.0.0.
 - Deprecated the `IsHighRisk` property of
   `MaxMind.MinFraud.Response.ShippingAddress`. The minFraud web service is
   removing the `shipping_address.is_high_risk` field from its responses. The
@@ -14,6 +19,8 @@
   its only verification is pending or failed. If your system does not track
   verification, leave them unset. Set a verification time only when the value is
   `true`. This is a documentation change.
+- `WebServiceClient.ReportAsync` now throws an `ArgumentNullException` if the
+  report is `null`. Previously, it threw a `NullReferenceException`.
 
 ## 6.2.0 (2026-11-18)
 

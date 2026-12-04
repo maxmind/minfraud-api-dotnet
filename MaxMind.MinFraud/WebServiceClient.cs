@@ -180,14 +180,21 @@ namespace MaxMind.MinFraud
         /// this API will throw an exception if there is an error.</returns>
         public async Task ReportAsync(TransactionReport report)
         {
+            if (report == null)
+            {
+                throw new ArgumentNullException(nameof(report));
+            }
+
+#pragma warning disable CS0618 // IPAddress is obsolete.
             if (report.IPAddress == null
+#pragma warning restore CS0618
                 && report.MinFraudId == null
                 && string.IsNullOrEmpty(report.MaxMindId)
                 && string.IsNullOrEmpty(report.TransactionId))
             {
                 throw new ArgumentException(
                     "The report must include at least one of the following: "
-                    + "IPAddress, MinFraudId, MaxMindId, TransactionId.");
+                    + "MinFraudId, MaxMindId, TransactionId.");
             }
 
             await MakeRequest("transactions/report", report).ConfigureAwait(false);
