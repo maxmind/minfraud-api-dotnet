@@ -169,8 +169,9 @@ namespace MaxMind.MinFraud.Request
         /// <summary>
         /// A unique eight character string identifying a minFraud Standard or
         /// Premium request. These IDs are returned in the <c>maxmindID</c>
-        /// field of a response for a successful minFraud request. This field
-        /// is not required, but you are encouraged to provide it, if possible.
+        /// field of a response for a successful minFraud request. A report
+        /// needs at least one of <c>MaxMindId</c>, <c>MinFraudId</c>, or
+        /// <c>TransactionId</c>. You are encouraged to provide it, if possible.
         /// </summary>
         [JsonPropertyName("maxmind_id")]
         public string? MaxMindId
@@ -189,7 +190,8 @@ namespace MaxMind.MinFraud.Request
         /// <summary>
         /// A UUID that identifies a minFraud Score, minFraud Insights, or
         /// minFraud Factors request. This ID is returned at <c>/id</c> in the
-        /// response. This field is not required, but you are encouraged to
+        /// response. A report needs at least one of <c>MaxMindId</c>,
+        /// <c>MinFraudId</c>, or <c>TransactionId</c>. You are encouraged to
         /// provide it if the request was made to one of these services.
         /// </summary>
         [JsonPropertyName("minfraud_id")]
@@ -209,9 +211,9 @@ namespace MaxMind.MinFraud.Request
         public string? Notes { get; init; }
 
         /// <summary>
-        /// The transaction ID you originally passed to minFraud. This field
-        /// is not required, but you are encouraged to provide it or the
-        /// transaction's <c>maxmindId</c> or <c>minfraudId</c>.
+        /// The transaction ID you originally passed to minFraud. A report
+        /// needs at least one of <c>MaxMindId</c>, <c>MinFraudId</c>, or
+        /// <c>TransactionId</c>.
         /// </summary>
         [JsonPropertyName("transaction_id")]
         public string? TransactionId { get; init; }
