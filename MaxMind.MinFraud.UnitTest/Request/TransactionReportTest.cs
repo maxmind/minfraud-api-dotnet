@@ -1,5 +1,6 @@
 using MaxMind.MinFraud.Request;
 using System;
+using System.Net;
 using Xunit;
 
 namespace MaxMind.MinFraud.UnitTest.Request
@@ -64,6 +65,12 @@ namespace MaxMind.MinFraud.UnitTest.Request
                 minfraudId: Guid.Empty,
                 transactionId: "txn123");
             Assert.Null(report.MinFraudId);
+
+            // The deprecated IP address still counts as an identifier
+            report = new TransactionReport(
+                tag: TransactionReportTag.Chargeback,
+                ipAddress: IPAddress.Parse("1.1.1.1"));
+            Assert.Equal(IPAddress.Parse("1.1.1.1"), report.IPAddress);
 #pragma warning restore CS0618
         }
 
