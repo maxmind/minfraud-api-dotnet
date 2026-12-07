@@ -115,17 +115,18 @@ See the API documentation for more details.
 ### ASP.NET Core Usage
 
 To use the web service API with HttpClient factory pattern as a
-[Typed client](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1#typed-clients)
+[Typed client](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-11.0#typed-clients)
 you need to do the following:
 
-1. Add the following lines to `Startup.cs` `ConfigureServices` method:
+1. Add the following lines to `Program.cs`:
 
 ```csharp
 // Configure to read configuration options from MinFraud section
-services.Configure<WebServiceClientOptions>(Configuration.GetSection("MinFraud"));
+builder.Services.Configure<WebServiceClientOptions>(
+    builder.Configuration.GetSection("MinFraud"));
 
 // Configure dependency injection for WebServiceClient
-services.AddHttpClient<WebServiceClient>();
+builder.Services.AddHttpClient<WebServiceClient>();
 ```
 
 2. Add configuration in your `appsettings.json` with your account ID and license
@@ -176,7 +177,6 @@ var report = new TransactionReport
 {
     Tag = TransactionReportTag.Chargeback,
     ChargebackCode = "BL",
-    IPAddress = IPAddress.Parse("104.16.148.244"),
     MaxMindId = "abcd1234",
     MinFraudId = new Guid("01c25cb0-f067-4e02-8ed0-a094c580f5e4"),
     Notes = "Suspicious account behavior",
@@ -184,8 +184,8 @@ var report = new TransactionReport
 };
 ```
 
-A valid `tag` and at least one of the following are required parameters:
-`ipAddress`, `maxmindId`, `minfraudId`, `transactionId`.
+A valid `Tag` and at least one of the following properties are required:
+`MaxMindId`, `MinFraudId`, `TransactionId`.
 
 Send the report by calling the `ReportAsync` method using the `await` keyword:
 
