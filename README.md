@@ -118,14 +118,15 @@ To use the web service API with HttpClient factory pattern as a
 [Typed client](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-11.0#typed-clients)
 you need to do the following:
 
-1. Add the following lines to `Startup.cs` `ConfigureServices` method:
+1. Add the following lines to `Program.cs`:
 
 ```csharp
 // Configure to read configuration options from MinFraud section
-services.Configure<WebServiceClientOptions>(Configuration.GetSection("MinFraud"));
+builder.Services.Configure<WebServiceClientOptions>(
+    builder.Configuration.GetSection("MinFraud"));
 
 // Configure dependency injection for WebServiceClient
-services.AddHttpClient<WebServiceClient>();
+builder.Services.AddHttpClient<WebServiceClient>();
 ```
 
 2. Add configuration in your `appsettings.json` with your account ID and license
