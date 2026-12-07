@@ -178,6 +178,8 @@ namespace MaxMind.MinFraud
         /// <param name="report">The transaction report you would like to send.</param>
         /// <returns>The Task on which to await. The web service returns no data and
         /// this API will throw an exception if there is an error.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="report"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown when the report has no identifier.</exception>
         public async Task ReportAsync(TransactionReport report)
         {
             if (report == null)
